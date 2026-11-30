@@ -225,7 +225,7 @@ public class LoginForm extends javax.swing.JFrame {
         String password = String.valueOf(jPasswordField1.getPassword());
         
         
-        //If password is empty
+        //If password & username is empty
         if (username.isEmpty() || password.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please fill in all fields!");
         

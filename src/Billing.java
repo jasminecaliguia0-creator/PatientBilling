@@ -472,7 +472,7 @@ public class Billing extends javax.swing.JFrame {
 
            
             FileWriter writer = new FileWriter("patients.txt", true);//without true the old data would be overwritten
-
+            writer.write("PATIENT INFORMATION\n");
             writer.write("Patient Name: " + txtPatientName.getText() + "\n");
             writer.write("Diagnosis: " + txtDiagnosis.getText() + "\n");
             writer.write("Admit Date: " + txtAdmitDate.getText() + "\n");
@@ -595,7 +595,7 @@ public class Billing extends javax.swing.JFrame {
         
         try {
 
-            FileWriter writer = new FileWriter("Receipt.txt", true); //true means gina append
+            FileWriter writer = new FileWriter("patients.txt", true); //true means gina append
             writer.write("PATIENT BILLING RECEIPT\n");
             writer.write("=================================\n");
 

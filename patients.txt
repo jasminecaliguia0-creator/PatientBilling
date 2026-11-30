@@ -13,6 +13,34 @@ Doctor Fee: 3000
 Pharmacy Fee: 1500
 -----------------------------------
 
+javax.swing.JTextField[,32,35,332x32,layout=javax.swing.plaf.basic.BasicTextUI$UpdateHandler,alignmentX=0.0,alignmentY=0.0,border=javax.swing.border.EtchedBorder@1880b6ac,flags=288,maximumSize=,minimumSize=,preferredSize=,caretColor=,disabledTextColor=DerivedColor(color=142,143,145 parent=nimbusDisabledText offsets=0.0,0.0,0.0,0 pColor=142,143,145,editable=true,margin=javax.swing.plaf.InsetsUIResource[top=0,left=0,bottom=0,right=0],selectedTextColor=DerivedColor(color=255,255,255 parent=nimbusSelectedText offsets=0.0,0.0,0.0,0 pColor=255,255,255,selectionColor=DerivedColor(color=57,105,138 parent=nimbusSelectionBackground offsets=0.0,0.0,0.0,0 pColor=57,105,138,columns=0,columnWidth=0,command=,horizontalAlignment=LEADING]PATIENT BILLING RECEIPT
+=================================
+Patient Name: JASMINE
+Diagnosis: Dengue
+Admit Date: 10/10/26
+Discharge Date: 10/30/26
+
+PhilHealth Deduction: 80%
+Discount: ₱14100.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 20
+
+Room Rate (20 days): ₱40000.00
+Doctor Fee (20 days): ₱30000.00
+Pharmacy Fee: ₱500.00
+
+Total: ₱70500.00
+
+PHILHEALTH DEDUCTION: DISCOUNT:
+₱14100.00
+
+NET AMOUNT DUE:
+₱56400.00
+=================================
+
 Patient Name: JASMINE
 Diagnosis: Dengue
 Admit Date: 10/10/26
@@ -20,3 +48,38 @@ Room Rate: 2000
 Doctor Fee: 1500
 Pharmacy Fee: 500
 -----------------------------------
+Patient Name: matt
+Diagnosis: dengue
+Admit Date: 10/25/26
+Room Rate: 1000
+Doctor Fee: 3000
+Pharmacy Fee: 1500
+-----------------------------------
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: matt
+Diagnosis: dengue
+Admit Date: 10/25/26
+Discharge Date: 11/01/26
+
+PhilHealth Deduction: 50%
+Discount: ₱-18900.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: -24
+
+Room Rate (-24 days): ₱-24000.00
+Doctor Fee (-24 days): ₱-72000.00
+Pharmacy Fee: ₱1500.00
+
+Total: ₱-94500.00
+
+PHILHEALTH DEDUCTION: DISCOUNT:
+₱-18900.00
+
+NET AMOUNT DUE:
+₱-75600.00
+=================================
+
