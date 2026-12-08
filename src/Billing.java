@@ -50,7 +50,8 @@ public class Billing extends javax.swing.JFrame {
         colorField(txtPhilHealthDeduction, philhealth.isEmpty() || REGEX.validPercent(philhealth));
     }
 
-    //PART where it gives user visual feedback                     
+    //PART where it gives user visual feedback  
+                            //placeholder to whatever textbox is sent sa method
     private void colorField(javax.swing.JTextField field, boolean valid) {
         if (valid) {
             field.setForeground(Color.BLACK);
@@ -93,7 +94,7 @@ public class Billing extends javax.swing.JFrame {
 
 
     private void loadPatientsFromFile() {
-    patients.clear();
+    patients.clear();//remove du mga patient currently sa hashmap
 
     try (BufferedReader br = new BufferedReader(new FileReader("patients.txt"))) {
        
