@@ -59,11 +59,9 @@
                           <EmptySpace max="32767" attributes="0"/>
                           <Component id="btnPatientReport" min="-2" pref="152" max="-2" attributes="0"/>
                       </Group>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lblBillingHistory" min="-2" max="-2" attributes="0"/>
-                          <Component id="jScrollPane2" alignment="0" min="-2" pref="905" max="-2" attributes="0"/>
-                          <Component id="jPanel2" alignment="0" min="-2" pref="550" max="-2" attributes="0"/>
-                      </Group>
+                      <Component id="lblBillingHistory" alignment="0" min="-2" max="-2" attributes="0"/>
+                      <Component id="jScrollPane2" alignment="0" pref="905" max="32767" attributes="0"/>
+                      <Component id="jPanel2" alignment="0" pref="905" max="32767" attributes="0"/>
                   </Group>
                   <EmptySpace min="-2" pref="66" max="-2" attributes="0"/>
               </Group>
@@ -125,7 +123,7 @@
                               <Component id="btnClearAll" min="-2" pref="152" max="-2" attributes="0"/>
                           </Group>
                       </Group>
-                      <EmptySpace pref="31" max="32767" attributes="0"/>
+                      <EmptySpace max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>

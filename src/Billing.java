@@ -32,7 +32,7 @@ public class Billing extends javax.swing.JFrame {
         
     }
     
-        // Checks all fields whenever the text changes
+    //REGEX    
     private void validateFields() {
         String name = txtPatientName.getText();
         String diagnosis = txtDiagnosis.getText();
@@ -41,7 +41,7 @@ public class Billing extends javax.swing.JFrame {
         String pharmacy = txtPharmacyFee.getText();
         String philhealth = txtPhilHealthDeduction.getText();
 
-        // empty is okay while typing, so only wrong text turns red
+            
         colorField(txtPatientName, name.isEmpty() || REGEX.validName(name));
         colorField(txtDiagnosis, diagnosis.isEmpty() || REGEX.validName(diagnosis));
         colorField(txtRoomRate, room.isEmpty() || REGEX.validNumber(room));
@@ -50,7 +50,7 @@ public class Billing extends javax.swing.JFrame {
         colorField(txtPhilHealthDeduction, philhealth.isEmpty() || REGEX.validPercent(philhealth));
     }
 
-    // Black letters if valid, red letters if not
+    //PART where it gives user visual feedback                     
     private void colorField(javax.swing.JTextField field, boolean valid) {
         if (valid) {
             field.setForeground(Color.BLACK);
@@ -59,14 +59,19 @@ public class Billing extends javax.swing.JFrame {
         }
     }
 
-// The text listener: runs validateFields() every time the text changes
+    //TextListner Part
     private void addValidationListeners() {
+       
         DocumentListener listener = new DocumentListener() {
+           
+            //when user add text, it validates the field
+            
             @Override
             public void insertUpdate(DocumentEvent e) {
                 validateFields();
             }
-
+            
+            //when user add text, it validates the field
             @Override
             public void removeUpdate(DocumentEvent e) {
                 validateFields();
@@ -77,7 +82,7 @@ public class Billing extends javax.swing.JFrame {
                 validateFields();
             }
         };
-
+        //This part attaches documentListner to each txtfield
         txtPatientName.getDocument().addDocumentListener(listener);
         txtDiagnosis.getDocument().addDocumentListener(listener);
         txtRoomRate.getDocument().addDocumentListener(listener);
