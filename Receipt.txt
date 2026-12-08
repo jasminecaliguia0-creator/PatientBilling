@@ -12,16 +12,295 @@ BILL BREAKDOWN
 
 Days Stayed: 5
 
-Room Rate (5 days): ₱5000.00
-Doctor Fee (5 days): ₱15000.00
-Pharmacy Fee: ₱1500.00
+Room Rate (5 days): Php5000.00
+Doctor Fee (5 days): Php15000.00
+Pharmacy Fee: Php1500.00
 
-Total: ₱21500.00
+Total: Php21500.00
 
-PHILHEALTH DEDUCTION: DISCOUNT:
-₱4300.00
+PHILHEALTH DEDUCTION: 
+php4300.00
 
 NET AMOUNT DUE:
-₱17200.00
+Php17200.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: JASMINE
+Diagnosis: Dengue
+Admit Date: 10/10/2026
+Discharge Date: 10/25/2026
+
+PhilHealth Deduction: 20%
+Discount: Php10600.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 15
+
+Room Rate (15 days): Php30000.00
+Doctor Fee (15 days): Php22500.00
+Pharmacy Fee: Php500.00
+
+Total: Php53000.00
+
+PHILHEALTH DEDUCTION:
+Php10600.00
+
+NET AMOUNT DUE:
+Php42400.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: Johan
+Diagnosis: UTI
+Admit Date: 10/10/2026
+Discharge Date: 10/15/2026
+
+PhilHealth Deduction: 10%
+Discount: Php1800.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 5
+
+Room Rate (5 days): Php10000.00
+Doctor Fee (5 days): Php7500.00
+Pharmacy Fee: Php500.00
+
+Total: Php18000.00
+
+PHILHEALTH DEDUCTION: 
+Php1800.00
+
+NET AMOUNT DUE:
+Php16200.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: John
+Diagnosis: Dengue
+Admit Date: 12/10/2026
+Discharge Date: 12/13/2026
+
+PhilHealth Deduction: 20%
+Discount: Php3100.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 3
+
+Room Rate (3 days): Php6000.00
+Doctor Fee (3 days): Php4500.00
+Pharmacy Fee: Php5000.00
+
+Total: Php15500.00
+
+PHILHEALTH DEDUCTION:
+Php3100.00
+
+NET AMOUNT DUE:
+Php12400.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: Johanna
+Diagnosis: Diabetes
+Admit Date: 12/07/2026
+Discharge Date: 12/10/2026
+
+PhilHealth Deduction: 60%
+Discount: Php6660.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 3
+
+Room Rate (3 days): Php6000.00
+Doctor Fee (3 days): Php4500.00
+Pharmacy Fee: Php600.00
+
+Total: Php11100.00
+
+PHILHEALTH DEDUCTION:
+Php6660.00
+
+NET AMOUNT DUE:
+Php4440.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: Jake
+Diagnosis: Diabetes
+Admit Date: 12/07/2026
+Discharge Date: 12/13/2026
+
+PhilHealth Deduction: 20%
+Discount: Php4320.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 6
+
+Room Rate (6 days): Php12000.00
+Doctor Fee (6 days): Php9000.00
+Pharmacy Fee: Php600.00
+
+Total: Php21600.00
+
+PHILHEALTH DEDUCTION: 
+Php4320.00
+
+NET AMOUNT DUE:
+Php17280.00
+=================================
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: Dodoy
+Diagnosis: Dengue
+Admit Date: 12/07/2026
+Discharge Date: 12/10/2026
+
+PhilHealth Deduction: 30%
+Discount: Php3300.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 3
+
+Room Rate (3 days): Php6000.00
+Doctor Fee (3 days): Php4500.00
+Pharmacy Fee: Php500.00
+
+Total: Php11000.00
+
+PHILHEALTH DEDUCTION:
+Php3300.00
+
+NET AMOUNT DUE:
+Php7700.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: MERRARI
+Diagnosis: UBO
+Admit Date: 10/10/2026
+Discharge Date: 11/10/2026
+
+PhilHealth Deduction: 20%
+Discount: Php1900.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 31
+
+Room Rate (31 days): Php3100.00
+Doctor Fee (31 days): Php6200.00
+Pharmacy Fee: Php200.00
+
+Total: Php9500.00
+
+PHILHEALTH DEDUCTION:
+Php1900.00
+
+NET AMOUNT DUE:
+Php7600.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: Ruffa Resentes
+Diagnosis: Fever
+Admit Date: 12/07/2026
+Discharge Date: 12/08/2026
+
+PhilHealth Deduction: 2%
+Discount: Php114.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 1
+
+Room Rate (1 days): Php500.00
+Doctor Fee (1 days): Php5000.00
+Pharmacy Fee: Php200.00
+
+Total: Php5700.00
+
+PHILHEALTH DEDUCTION:
+Php114.00
+
+NET AMOUNT DUE:
+Php5586.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: IVAN CALIGUIA
+Diagnosis: ALLERGY
+Admit Date: 12/07/2026
+Discharge Date: 12/10/2026
+
+PhilHealth Deduction: 30
+Discount: Php3450.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 3
+
+Room Rate (3 days): Php4500.00
+Doctor Fee (3 days): Php4500.00
+Pharmacy Fee: Php2500.00
+
+Total: Php11500.00
+
+PHILHEALTH DEDUCTION:
+Php3450.00
+
+NET AMOUNT DUE:
+Php8050.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: Ruffa Resentes
+Diagnosis: Fever
+Admit Date: 12/07/2026
+Discharge Date: 12/07/2026
+
+PhilHealth Deduction: 20
+Discount: Php1040.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 0
+
+Room Rate (0 days): Php0.00
+Doctor Fee (1 day): Php5000.00
+Pharmacy Fee: Php200.00
+
+Total: Php5200.00
+
+PHILHEALTH DEDUCTION:
+Php1040.00
+
+NET AMOUNT DUE:
+Php4160.00
 =================================
 
