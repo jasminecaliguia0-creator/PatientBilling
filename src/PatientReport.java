@@ -15,8 +15,79 @@ public class PatientReport extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         setResizable(false);       
         tblBillingHistory.setFillsViewportHeight(true);//
+        showAllPatients();
+        txtPatientInitial.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            public void insertUpdate(javax.swing.event.DocumentEvent e) { filterByInitial(); }
+            public void removeUpdate(javax.swing.event.DocumentEvent e) { filterByInitial(); }
+            public void changedUpdate(javax.swing.event.DocumentEvent e) { filterByInitial(); }
+        });
         
     }
+    private void showAllPatients() {
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblBillingHistory.getModel();
+        model.setRowCount(0);
+        try (BufferedReader br = new BufferedReader(new FileReader("Receipt.txt"))) {
+            String line;
+            String patientName = "";
+            String admit = "";
+            String discharge = "";
+            String roomRate = "";
+            String doctorFee = "";
+            String pharmacy = "";
+            String discount = "";
+            String netAmountDue = "";
+            while ((line = br.readLine()) != null) {
+                if (line.startsWith("Patient Name:")) patientName = line.replace("Patient Name:", "").trim();
+                else if (line.startsWith("Admit Date:")) admit = line.replace("Admit Date:", "").trim();
+                else if (line.startsWith("Discharge Date:")) discharge = line.replace("Discharge Date:", "").trim();
+                else if (line.startsWith("Room Rate")) roomRate = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("Doctor Fee")) doctorFee = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("Pharmacy Fee")) pharmacy = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("Discount:")) discount = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("NET AMOUNT DUE:")) {
+                    netAmountDue = br.readLine().trim();
+                    model.addRow(new Object[]{patientName, admit, discharge, roomRate, doctorFee, pharmacy, discount, netAmountDue});
+                }
+            }
+        } catch (Exception e) {}
+    }
+
+    private void filterByInitial() {
+        String initial = txtPatientInitial.getText().trim().toUpperCase();
+        if (initial.isEmpty()) {
+            showAllPatients();
+            return;
+        }
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblBillingHistory.getModel();
+        model.setRowCount(0);
+        try (BufferedReader br = new BufferedReader(new FileReader("Receipt.txt"))) {
+            String line;
+            String patientName = "";
+            String admit = "";
+            String discharge = "";
+            String roomRate = "";
+            String doctorFee = "";
+            String pharmacy = "";
+            String discount = "";
+            String netAmountDue = "";
+            while ((line = br.readLine()) != null) {
+                if (line.startsWith("Patient Name:")) patientName = line.replace("Patient Name:", "").trim();
+                else if (line.startsWith("Admit Date:")) admit = line.replace("Admit Date:", "").trim();
+                else if (line.startsWith("Discharge Date:")) discharge = line.replace("Discharge Date:", "").trim();
+                else if (line.startsWith("Room Rate")) roomRate = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("Doctor Fee")) doctorFee = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("Pharmacy Fee")) pharmacy = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("Discount:")) discount = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("NET AMOUNT DUE:")) {
+                    netAmountDue = br.readLine().trim();
+                    if (patientName.toUpperCase().startsWith(initial)) {
+                        model.addRow(new Object[]{patientName, admit, discharge, roomRate, doctorFee, pharmacy, discount, netAmountDue});
+                    }
+                }
+            }
+        } catch (Exception e) {}
+    }
+    
     
 
     @SuppressWarnings("unchecked")
@@ -208,6 +279,7 @@ public class PatientReport extends javax.swing.JFrame {
 
     private void btnClearAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearAllActionPerformed
         txtPatientInitial.setText("");
+        showAllPatients();
     }//GEN-LAST:event_btnClearAllActionPerformed
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
@@ -320,5 +392,8 @@ public class PatientReport extends javax.swing.JFrame {
     private javax.swing.JLabel lblPatientInitial;
     private javax.swing.JTable tblBillingHistory;
     private javax.swing.JTextField txtPatientInitial;
+    private javax.swing.JList<String> lstPatients;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.DefaultListModel<String> patientListModel;
     // End of variables declaration//GEN-END:variables
 }
