@@ -2,11 +2,18 @@
 import java.io.BufferedReader;
 import java.io.FileReader;
 import javax.swing.JOptionPane;
+import javax.swing.JLabel;
+import javax.swing.GroupLayout.Alignment;
+import javax.swing.LayoutStyle.ComponentPlacement;
+import javax.swing.GroupLayout;
+import java.awt.Font;
+import java.awt.Color;
+import javax.swing.JTextPane;
 
 
 
 public class PatientReport extends javax.swing.JFrame {
-    
+    private javax.swing.JLabel lblSelectedPatient;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PatientReport.class.getName());
 
     public PatientReport() {
@@ -15,6 +22,11 @@ public class PatientReport extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         setResizable(false);       
         tblBillingHistory.setFillsViewportHeight(true);//
+        tblBillingHistory.addMouseListener(new java.awt.event.MouseAdapter() {
+        	public void mouseClicked(java.awt.event.MouseEvent evt) {
+        		showSelectedPatient();
+        	}
+        });
         showAllPatients();
         txtPatientInitial.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
             public void insertUpdate(javax.swing.event.DocumentEvent e) { filterByInitial(); }
@@ -23,6 +35,40 @@ public class PatientReport extends javax.swing.JFrame {
         });
         
     }
+    
+    private void showSelectedPatient() {
+        int row = tblBillingHistory.getSelectedRow();
+        if (row == -1) return;
+
+        String name = tblBillingHistory.getValueAt(row, 0).toString();
+        String admit = tblBillingHistory.getValueAt(row, 1).toString();
+
+        String diagnosis = "Not Found";
+        int admissionCount = 0;
+
+        try (BufferedReader br = new BufferedReader(new FileReader("patients.txt"))) {
+            String line;
+            boolean foundPatient = false;
+
+            while ((line = br.readLine()) != null) {
+                if (line.startsWith("Patient Name:")) {
+                    String fileName = line.replace("Patient Name:", "").trim();
+                    if (fileName.equals(name)) {
+                        foundPatient = true;
+                        admissionCount++;
+                    } else {
+                        foundPatient = false;
+                    }
+                } else if (foundPatient && line.startsWith("Diagnosis:")) {
+                    diagnosis = line.replace("Diagnosis:", "").trim();
+                }
+            }
+        } catch (Exception e) {
+        }
+
+        lblSelectedPatient.setText("<html>Patient Name: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + name + "<br>Diagnosis:  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + diagnosis + "<br>Admitted: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + admit + "<br>Admission Count: &nbsp;&nbsp;&nbsp;" + admissionCount + "</html>");
+    }
+ 
     private void showAllPatients() {
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblBillingHistory.getModel();
         model.setRowCount(0);
@@ -174,18 +220,18 @@ public class PatientReport extends javax.swing.JFrame {
         btnPatientReport.setBackground(new java.awt.Color(255, 255, 255));
         btnPatientReport.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnPatientReport.setForeground(new java.awt.Color(0, 105, 255));
-        btnPatientReport.setText("BACK");
+        btnPatientReport.setText("BACK TO BILLING");
         btnPatientReport.setBorder(javax.swing.BorderFactory.createEtchedBorder(java.awt.Color.blue, java.awt.Color.blue));
         btnPatientReport.addActionListener(this::btnPatientReportActionPerformed);
 
         lblBillingHistory.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         lblBillingHistory.setForeground(new java.awt.Color(102, 102, 102));
-        lblBillingHistory.setText("PATIENT BILLING HISTORY ");
+        lblBillingHistory.setText("PATIENT INFORMATION & BILLING HISTORY\n");
 
         tblBillingHistory.setAutoCreateRowSorter(true);
         tblBillingHistory.setBackground(new java.awt.Color(255, 255, 255));
         tblBillingHistory.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
-        tblBillingHistory.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        tblBillingHistory.setFont(new Font("Dialog", Font.BOLD, 12)); // NOI18N
         tblBillingHistory.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -203,41 +249,58 @@ public class PatientReport extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(102, 102, 102));
         jLabel1.setText("PATIENT REPORT");
+        
+        lblSelectedPatient = new JLabel("Select a patient from the table to see details");
+        lblSelectedPatient.setForeground(Color.GRAY);
+        lblSelectedPatient.setFont(new Font("Dialog", Font.BOLD, 12));
+        
+        JTextPane textPane = new JTextPane();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(79, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnPatientReport, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(lblBillingHistory)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 905, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(66, 66, 66))
+        	jPanel1Layout.createParallelGroup(Alignment.LEADING)
+        		.addGroup(jPanel1Layout.createSequentialGroup()
+        			.addGap(62)
+        			.addComponent(jScrollPane2, GroupLayout.PREFERRED_SIZE, 749, GroupLayout.PREFERRED_SIZE)
+        			.addContainerGap(227, Short.MAX_VALUE))
+        		.addGroup(jPanel1Layout.createSequentialGroup()
+        			.addGap(66)
+        			.addGroup(jPanel1Layout.createParallelGroup(Alignment.LEADING)
+        				.addGroup(Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+        					.addComponent(lblSelectedPatient)
+        					.addPreferredGap(ComponentPlacement.UNRELATED)
+        					.addComponent(textPane, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+        					.addGap(754))
+        				.addGroup(jPanel1Layout.createSequentialGroup()
+        					.addComponent(jLabel1)
+        					.addPreferredGap(ComponentPlacement.RELATED, 627, Short.MAX_VALUE)
+        					.addComponent(btnPatientReport, GroupLayout.PREFERRED_SIZE, 152, GroupLayout.PREFERRED_SIZE)
+        					.addGap(122))
+        				.addComponent(jPanel2, GroupLayout.PREFERRED_SIZE, 550, GroupLayout.PREFERRED_SIZE)
+        				.addGroup(jPanel1Layout.createSequentialGroup()
+        					.addComponent(lblBillingHistory)
+        					.addContainerGap(612, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(btnPatientReport)
-                        .addGap(27, 27, 27))
-                    .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(70, 70, 70)
-                .addComponent(lblBillingHistory)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 252, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(97, Short.MAX_VALUE))
+        	jPanel1Layout.createParallelGroup(Alignment.LEADING)
+        		.addGroup(jPanel1Layout.createSequentialGroup()
+        			.addGap(31)
+        			.addGroup(jPanel1Layout.createParallelGroup(Alignment.BASELINE)
+        				.addComponent(jLabel1)
+        				.addComponent(btnPatientReport))
+        			.addPreferredGap(ComponentPlacement.RELATED)
+        			.addComponent(jPanel2, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
+        			.addPreferredGap(ComponentPlacement.RELATED)
+        			.addComponent(lblBillingHistory)
+        			.addPreferredGap(ComponentPlacement.RELATED)
+        			.addGroup(jPanel1Layout.createParallelGroup(Alignment.LEADING)
+        				.addComponent(textPane, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+        				.addComponent(lblSelectedPatient))
+        			.addGap(53)
+        			.addComponent(jScrollPane2, GroupLayout.PREFERRED_SIZE, 252, GroupLayout.PREFERRED_SIZE)
+        			.addContainerGap(99, Short.MAX_VALUE))
         );
+        jPanel1.setLayout(jPanel1Layout);
 
         jPanel3.setBackground(new java.awt.Color(0, 102, 255));
 
@@ -253,19 +316,23 @@ public class PatientReport extends javax.swing.JFrame {
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        	layout.createParallelGroup(Alignment.LEADING)
+        		.addComponent(jPanel3, GroupLayout.DEFAULT_SIZE, 1050, Short.MAX_VALUE)
+        		.addGroup(layout.createSequentialGroup()
+        			.addGap(6)
+        			.addComponent(jPanel1, GroupLayout.PREFERRED_SIZE, 1038, GroupLayout.PREFERRED_SIZE)
+        			.addGap(6))
         );
         layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        	layout.createParallelGroup(Alignment.LEADING)
+        		.addGroup(layout.createSequentialGroup()
+        			.addComponent(jPanel3, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+        			.addPreferredGap(ComponentPlacement.RELATED)
+        			.addComponent(jPanel1, GroupLayout.DEFAULT_SIZE, 604, Short.MAX_VALUE)
+        			.addContainerGap())
         );
+        getContentPane().setLayout(layout);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -395,5 +462,4 @@ public class PatientReport extends javax.swing.JFrame {
     private javax.swing.JList<String> lstPatients;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.DefaultListModel<String> patientListModel;
-    // End of variables declaration//GEN-END:variables
 }
