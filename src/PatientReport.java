@@ -12,31 +12,31 @@ import javax.swing.JTextPane;
 
 
 
-public class PatientReport extends javax.swing.JFrame {
-    private javax.swing.JLabel lblSelectedPatient;
+public class PatientReport extends javax.swing.JFrame { //INHERITANCE, NAGMANA SI PATIENT REPORT KAY JFRAME, KAYA MAY WINDOW TITLE BAR, AT CLOSE BTN NAN AGAD SYA KAHIT DI NA NATIN E CODE 
+    private javax.swing.JLabel lblSelectedPatient;// OOP CONCEPT: ENCAPSULATION - naka-private para hindi basta-basta ma-access o mabago sa labas ng class na to, dito lang sa PatientReport pwede galawin
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PatientReport.class.getName());
 
-    public PatientReport() {
+    public PatientReport() {// OOP CONCEPT: CONSTRUCTOR - tumatakbo agad pag gumawa ng bagong PatientReport object, dito sina-set yung size, position, at yung mga listeners
         initComponents();
         setSize(1050, 650);
         setLocationRelativeTo(null);
         setResizable(false);       
         tblBillingHistory.setFillsViewportHeight(true);//
         tblBillingHistory.addMouseListener(new java.awt.event.MouseAdapter() {
-        	public void mouseClicked(java.awt.event.MouseEvent evt) {
+        	public void mouseClicked(java.awt.event.MouseEvent evt) {// OOP CONCEPT: POLYMORPHISM (OVERRIDING) - yung mouseClicked galing kay MouseAdapter, pero in-overide natin para pag ni-click, tayo yung magdi-display ng patient, hindi yung default
         		showSelectedPatient();
         	}
         });
         showAllPatients();
         txtPatientInitial.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
-            public void insertUpdate(javax.swing.event.DocumentEvent e) { filterByInitial(); }
+            public void insertUpdate(javax.swing.event.DocumentEvent e) { filterByInitial(); }// OOP CONCEPT: POLYMORPHISM - pare-parehong DocumentListener pero iba-iba yung trigger: insert, remove, at change, pero lahat sila tatawag ng filterByInitial()
             public void removeUpdate(javax.swing.event.DocumentEvent e) { filterByInitial(); }
             public void changedUpdate(javax.swing.event.DocumentEvent e) { filterByInitial(); }
         });
         
     }
     
-    private void showSelectedPatient() {
+    private void showSelectedPatient() {// OOP CONCEPT: ENCAPSULATION - naka-private yung method, dito lang sa class na to siya pwedeng tawagin | // OOP CONCEPT: ABSTRACTION - isang tawag lang, siya na bahala maghanap ng Diagnosis at Admission Count sa patients.txt
         int row = tblBillingHistory.getSelectedRow();
         if (row == -1) return;
 
@@ -69,7 +69,7 @@ public class PatientReport extends javax.swing.JFrame {
         lblSelectedPatient.setText("<html>Patient Name: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + name + "<br>Diagnosis:  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + diagnosis + "<br>Admitted: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + admit + "<br>Admission Count: &nbsp;&nbsp;&nbsp;" + admissionCount + "</html>");
     }
  
-    private void showAllPatients() {
+    private void showAllPatients() {// OOP CONCEPT: ABSTRACTION - tinago natin yung komplikadong pagbasa ng file dito sa loob, sa labas ang alam lang, tawagin lang yung method na to at lalabas na yung patients
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblBillingHistory.getModel();
         model.setRowCount(0);
         try (BufferedReader br = new BufferedReader(new FileReader("Receipt.txt"))) {
@@ -98,7 +98,7 @@ public class PatientReport extends javax.swing.JFrame {
         } catch (Exception e) {}
     }
 
-    private void filterByInitial() {
+    private void filterByInitial() {// OOP CONCEPT: ABSTRACTION - hindi na kailangan alamin ng ibang code kung paano mag-filter, tawagin lang to
         String initial = txtPatientInitial.getText().trim().toUpperCase();
         if (initial.isEmpty()) {
             showAllPatients();
@@ -250,7 +250,7 @@ public class PatientReport extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(102, 102, 102));
         jLabel1.setText("PATIENT REPORT");
         
-        lblSelectedPatient = new JLabel("Select a patient from the table to see details");
+        lblSelectedPatient = new JLabel("Select a patient from the table to see details");// OOP CONCEPT: OBJECT - gumagawa tayo ng bagong JLabel object para sa selected patient display
         lblSelectedPatient.setForeground(Color.GRAY);
         lblSelectedPatient.setFont(new Font("Dialog", Font.BOLD, 12));
         
