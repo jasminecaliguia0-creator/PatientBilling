@@ -99,13 +99,14 @@ public class Billing extends javax.swing.JFrame {
     try (BufferedReader br = new BufferedReader(new FileReader("patients.txt"))) {
        
         String line;
-        String name = null;
+        String name = "";
         String diagnosis = "";
         String admitDate = "";
         String roomRate = "";
         String doctorFee = "";
         String pharmacyFee = "";
-
+        
+        
         while ((line = br.readLine()) != null) {
             
             if (line.startsWith("Patient Name:")) {
@@ -122,11 +123,12 @@ public class Billing extends javax.swing.JFrame {
                 pharmacyFee = line.replace("Pharmacy Fee:", "").trim();
             } else if (line.startsWith("---")) {
             
-                if (name != null && !name.isEmpty()) {
+                if (!name.isEmpty()) {
+        
                     String details = diagnosis + "," + admitDate + "," + roomRate + "," + doctorFee + "," + pharmacyFee;
-                    patients.put(name, details);
+                    patients.put(name, details);//stores the key and value 
                 }
-                name = null;
+                name = "";//resets name
             }
         }
     } catch (IOException e) {
@@ -583,19 +585,20 @@ public class Billing extends javax.swing.JFrame {
         }
          
         try {
-            String name = txtPatientName.getText().trim();
-
+           String name = txtPatientName.getText().trim();
+          
            String admitStr = "";
+           
         if (dcAdmitDate.getDate() != null) {
             SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
             admitStr = sdf.format(dcAdmitDate.getDate());
-        }
-            
-            if (patients.containsKey(name)) {
+        } 
+        
+        if (patients.containsKey(name)) {
                 JOptionPane.showMessageDialog(this, "This patient already exists.");
                 return;
             }
-
+        //takes new patient user just entered and add hashmap
            String details = txtDiagnosis.getText() + "," + admitStr + "," + txtRoomRate.getText() + "," + txtDoctorFee.getText() + "," + txtPharmacyFee.getText();
             patients.put(name, details);
      
@@ -666,12 +669,11 @@ public class Billing extends javax.swing.JFrame {
         try {
 
             SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
             
             String admit = sdf.format(dcAdmitDate.getDate());
             String discharge = sdf.format(dcDischargeDate.getDate());
            
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
-
             LocalDate admitDate = LocalDate.parse(admit, formatter);
             
             LocalDate dischargeDate = LocalDate.parse(discharge, formatter);
@@ -778,11 +780,12 @@ public class Billing extends javax.swing.JFrame {
         if (search.isEmpty()) {
             return;
         }
-
+        //gets the keySet in hashmap
         for (String name : patients.keySet()) {
             if (name.toLowerCase().contains(search)) {
-                String[] data = patients.get(name).split(",");
-
+                
+                String[] data = patients.get(name).split(",");//get patient record from hashmap and store it in string array of data   
+               //get the value from array and display in fields
                 txtPatientName.setText(name);
                 txtDiagnosis.setText(data.length > 0 ? data[0] : "");
                 txtRoomRate.setText(data.length > 2 ? data[2] : "");
@@ -805,40 +808,36 @@ public class Billing extends javax.swing.JFrame {
     private void txtPhilHealthDeductionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPhilHealthDeductionActionPerformed
 
     }//GEN-LAST:event_txtPhilHealthDeductionActionPerformed
-
+//EVENT HANDLER that calls updatePhilhealthDeducion evrytime key is realese while typing
     private void txtPhilHealthDeductionKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPhilHealthDeductionKeyReleased
         updatePhilHealthDeduction();
     }
 
     private void updatePhilHealthDeduction() {
-        String rawText = txtPhilHealthDeduction.getText().trim();
+        String percentText = txtPhilHealthDeduction.getText().trim();
 
-        if (rawText.isEmpty() || !REGEX.validPercent(rawText)) {
-            txtDiscount.setText("");
-            return;
-        }
-
-    String percentText = rawText.replace("%", "");
 
         try {
             double percent = Double.parseDouble(percentText) / 100.0;
-            if (percent < 0) {
-                txtDiscount.setText("");
-                return;
-            }
-
+                                                              //condition ? valueIfTrue : valueIfFalse
             double roomRate = txtRoomRate.getText().trim().isEmpty() ? 0 : Double.parseDouble(txtRoomRate.getText().trim());
             double doctorFee = txtDoctorFee.getText().trim().isEmpty() ? 0 : Double.parseDouble(txtDoctorFee.getText().trim());
             double pharmacyFee = txtPharmacyFee.getText().trim().isEmpty() ? 0 : Double.parseDouble(txtPharmacyFee.getText().trim());
-
+            
+            //deafult to make sure atleast a day is charge
             long daysStayed = 1;
             if (dcAdmitDate.getDate() != null && dcDischargeDate.getDate() != null) {
                 
+                //format the date from jdatechhooser into string
                 SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
+                //defines the fromat of string date
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+                
+                //converts string date into localdate.prase so that chronnounit can calculate daysstayes
                 LocalDate admitDate = LocalDate.parse(sdf.format(dcAdmitDate.getDate()), formatter);
                 LocalDate dischargeDate = LocalDate.parse(sdf.format(dcDischargeDate.getDate()), formatter);
-                daysStayed = Math.max(0, ChronoUnit.DAYS.between(admitDate, dischargeDate));
+                
+                daysStayed = ChronoUnit.DAYS.between(admitDate, dischargeDate);
             }
 
             double total = (roomRate * daysStayed) + (doctorFee * Math.max(1, daysStayed)) + pharmacyFee;
