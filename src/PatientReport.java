@@ -13,7 +13,9 @@ public class PatientReport extends javax.swing.JFrame {
         initComponents();
         setSize(1050, 650);
         setLocationRelativeTo(null);
-        setResizable(false);       
+        setResizable(false);
+    tblBillingHistory.setSelectionBackground(java.awt.Color.BLUE);
+    tblBillingHistory.setSelectionForeground(java.awt.Color.WHITE);       
         tblBillingHistory.setFillsViewportHeight(true);//
         
     }
