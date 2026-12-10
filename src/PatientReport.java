@@ -2,14 +2,21 @@
 import java.io.BufferedReader;
 import java.io.FileReader;
 import javax.swing.JOptionPane;
+import javax.swing.JLabel;
+import javax.swing.GroupLayout.Alignment;
+import javax.swing.LayoutStyle.ComponentPlacement;
+import javax.swing.GroupLayout;
+import java.awt.Font;
+import java.awt.Color;
+import javax.swing.JTextPane;
 
 
 
-public class PatientReport extends javax.swing.JFrame {
-    
+public class PatientReport extends javax.swing.JFrame { //INHERITANCE, NAGMANA SI PATIENT REPORT KAY JFRAME, KAYA MAY WINDOW TITLE BAR, AT CLOSE BTN NAN AGAD SYA KAHIT DI NA NATIN E CODE 
+    private javax.swing.JLabel lblSelectedPatient;// OOP CONCEPT: ENCAPSULATION - naka-private para hindi basta-basta ma-access o mabago sa labas ng class na to, dito lang sa PatientReport pwede galawin
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PatientReport.class.getName());
 
-    public PatientReport() {
+    public PatientReport() {// OOP CONCEPT: CONSTRUCTOR - tumatakbo agad pag gumawa ng bagong PatientReport object, dito sina-set yung size, position, at yung mga listeners
         initComponents();
         setSize(1050, 650);
         setLocationRelativeTo(null);
@@ -17,8 +24,118 @@ public class PatientReport extends javax.swing.JFrame {
     tblBillingHistory.setSelectionBackground(java.awt.Color.BLUE);
     tblBillingHistory.setSelectionForeground(java.awt.Color.WHITE);       
         tblBillingHistory.setFillsViewportHeight(true);//
+        tblBillingHistory.addMouseListener(new java.awt.event.MouseAdapter() {
+        	public void mouseClicked(java.awt.event.MouseEvent evt) {// OOP CONCEPT: POLYMORPHISM (OVERRIDING) - yung mouseClicked galing kay MouseAdapter, pero in-overide natin para pag ni-click, tayo yung magdi-display ng patient, hindi yung default
+        		showSelectedPatient();
+        	}
+        });
+        showAllPatients();
+        txtPatientInitial.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            public void insertUpdate(javax.swing.event.DocumentEvent e) { filterByInitial(); }// OOP CONCEPT: POLYMORPHISM - pare-parehong DocumentListener pero iba-iba yung trigger: insert, remove, at change, pero lahat sila tatawag ng filterByInitial()
+            public void removeUpdate(javax.swing.event.DocumentEvent e) { filterByInitial(); }
+            public void changedUpdate(javax.swing.event.DocumentEvent e) { filterByInitial(); }
+        });
         
     }
+    
+    private void showSelectedPatient() {// OOP CONCEPT: ENCAPSULATION - naka-private yung method, dito lang sa class na to siya pwedeng tawagin | // OOP CONCEPT: ABSTRACTION - isang tawag lang, siya na bahala maghanap ng Diagnosis at Admission Count sa patients.txt
+        int row = tblBillingHistory.getSelectedRow();
+        if (row == -1) return;
+
+        String name = tblBillingHistory.getValueAt(row, 0).toString();
+        String admit = tblBillingHistory.getValueAt(row, 1).toString();
+
+        String diagnosis = "Not Found";
+        int admissionCount = 0;
+
+        try (BufferedReader br = new BufferedReader(new FileReader("patients.txt"))) {
+            String line;
+            boolean foundPatient = false;
+
+            while ((line = br.readLine()) != null) {
+                if (line.startsWith("Patient Name:")) {
+                    String fileName = line.replace("Patient Name:", "").trim();
+                    if (fileName.equals(name)) {
+                        foundPatient = true;
+                        admissionCount++;
+                    } else {
+                        foundPatient = false;
+                    }
+                } else if (foundPatient && line.startsWith("Diagnosis:")) {
+                    diagnosis = line.replace("Diagnosis:", "").trim();
+                }
+            }
+        } catch (Exception e) {
+        }
+
+        lblSelectedPatient.setText("<html>Patient Name: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + name + "<br>Diagnosis:  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + diagnosis + "<br>Admitted: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + admit + "<br>Admission Count: &nbsp;&nbsp;&nbsp;" + admissionCount + "</html>");
+    }
+ 
+    private void showAllPatients() {// OOP CONCEPT: ABSTRACTION - tinago natin yung komplikadong pagbasa ng file dito sa loob, sa labas ang alam lang, tawagin lang yung method na to at lalabas na yung patients
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblBillingHistory.getModel();
+        model.setRowCount(0);
+        try (BufferedReader br = new BufferedReader(new FileReader("Receipt.txt"))) {
+            String line;
+            String patientName = "";
+            String admit = "";
+            String discharge = "";
+            String roomRate = "";
+            String doctorFee = "";
+            String pharmacy = "";
+            String discount = "";
+            String netAmountDue = "";
+            while ((line = br.readLine()) != null) {
+                if (line.startsWith("Patient Name:")) patientName = line.replace("Patient Name:", "").trim();
+                else if (line.startsWith("Admit Date:")) admit = line.replace("Admit Date:", "").trim();
+                else if (line.startsWith("Discharge Date:")) discharge = line.replace("Discharge Date:", "").trim();
+                else if (line.startsWith("Room Rate")) roomRate = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("Doctor Fee")) doctorFee = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("Pharmacy Fee")) pharmacy = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("Discount:")) discount = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("NET AMOUNT DUE:")) {
+                    netAmountDue = br.readLine().trim();
+                    model.addRow(new Object[]{patientName, admit, discharge, roomRate, doctorFee, pharmacy, discount, netAmountDue});
+                }
+            }
+        } catch (Exception e) {}
+    }
+
+    private void filterByInitial() {// OOP CONCEPT: ABSTRACTION - hindi na kailangan alamin ng ibang code kung paano mag-filter, tawagin lang to
+        String initial = txtPatientInitial.getText().trim().toUpperCase();
+        if (initial.isEmpty()) {
+            showAllPatients();
+            return;
+        }
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblBillingHistory.getModel();
+        model.setRowCount(0);
+        try (BufferedReader br = new BufferedReader(new FileReader("Receipt.txt"))) {
+            String line;
+            String patientName = "";
+            String admit = "";
+            String discharge = "";
+            String roomRate = "";
+            String doctorFee = "";
+            String pharmacy = "";
+            String discount = "";
+            String netAmountDue = "";
+            while ((line = br.readLine()) != null) {
+                if (line.startsWith("Patient Name:")) patientName = line.replace("Patient Name:", "").trim();
+                else if (line.startsWith("Admit Date:")) admit = line.replace("Admit Date:", "").trim();
+                else if (line.startsWith("Discharge Date:")) discharge = line.replace("Discharge Date:", "").trim();
+                else if (line.startsWith("Room Rate")) roomRate = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("Doctor Fee")) doctorFee = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("Pharmacy Fee")) pharmacy = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("Discount:")) discount = line.substring(line.lastIndexOf("Php") + 3).trim();
+                else if (line.startsWith("NET AMOUNT DUE:")) {
+                    netAmountDue = br.readLine().trim();
+                    if (patientName.toUpperCase().startsWith(initial)) {
+                        model.addRow(new Object[]{patientName, admit, discharge, roomRate, doctorFee, pharmacy, discount, netAmountDue});
+                    }
+                }
+            }
+        } catch (Exception e) {}
+    }
+    
     
 
     @SuppressWarnings("unchecked")
@@ -105,18 +222,18 @@ public class PatientReport extends javax.swing.JFrame {
         btnPatientReport.setBackground(new java.awt.Color(255, 255, 255));
         btnPatientReport.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnPatientReport.setForeground(new java.awt.Color(0, 105, 255));
-        btnPatientReport.setText("BACK");
+        btnPatientReport.setText("BACK TO BILLING");
         btnPatientReport.setBorder(javax.swing.BorderFactory.createEtchedBorder(java.awt.Color.blue, java.awt.Color.blue));
         btnPatientReport.addActionListener(this::btnPatientReportActionPerformed);
 
         lblBillingHistory.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         lblBillingHistory.setForeground(new java.awt.Color(102, 102, 102));
-        lblBillingHistory.setText("PATIENT BILLING HISTORY ");
+        lblBillingHistory.setText("PATIENT INFORMATION & BILLING HISTORY\n");
 
         tblBillingHistory.setAutoCreateRowSorter(true);
         tblBillingHistory.setBackground(new java.awt.Color(255, 255, 255));
         tblBillingHistory.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
-        tblBillingHistory.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        tblBillingHistory.setFont(new Font("Dialog", Font.BOLD, 12)); // NOI18N
         tblBillingHistory.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -134,41 +251,58 @@ public class PatientReport extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(102, 102, 102));
         jLabel1.setText("PATIENT REPORT");
+        
+        lblSelectedPatient = new JLabel("Select a patient from the table to see details");// OOP CONCEPT: OBJECT - gumagawa tayo ng bagong JLabel object para sa selected patient display
+        lblSelectedPatient.setForeground(Color.GRAY);
+        lblSelectedPatient.setFont(new Font("Dialog", Font.BOLD, 12));
+        
+        JTextPane textPane = new JTextPane();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(79, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnPatientReport, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(lblBillingHistory)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 905, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(66, 66, 66))
+        	jPanel1Layout.createParallelGroup(Alignment.LEADING)
+        		.addGroup(jPanel1Layout.createSequentialGroup()
+        			.addGap(62)
+        			.addComponent(jScrollPane2, GroupLayout.PREFERRED_SIZE, 749, GroupLayout.PREFERRED_SIZE)
+        			.addContainerGap(227, Short.MAX_VALUE))
+        		.addGroup(jPanel1Layout.createSequentialGroup()
+        			.addGap(66)
+        			.addGroup(jPanel1Layout.createParallelGroup(Alignment.LEADING)
+        				.addGroup(Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+        					.addComponent(lblSelectedPatient)
+        					.addPreferredGap(ComponentPlacement.UNRELATED)
+        					.addComponent(textPane, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+        					.addGap(754))
+        				.addGroup(jPanel1Layout.createSequentialGroup()
+        					.addComponent(jLabel1)
+        					.addPreferredGap(ComponentPlacement.RELATED, 627, Short.MAX_VALUE)
+        					.addComponent(btnPatientReport, GroupLayout.PREFERRED_SIZE, 152, GroupLayout.PREFERRED_SIZE)
+        					.addGap(122))
+        				.addComponent(jPanel2, GroupLayout.PREFERRED_SIZE, 550, GroupLayout.PREFERRED_SIZE)
+        				.addGroup(jPanel1Layout.createSequentialGroup()
+        					.addComponent(lblBillingHistory)
+        					.addContainerGap(612, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(btnPatientReport)
-                        .addGap(27, 27, 27))
-                    .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(70, 70, 70)
-                .addComponent(lblBillingHistory)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 252, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(97, Short.MAX_VALUE))
+        	jPanel1Layout.createParallelGroup(Alignment.LEADING)
+        		.addGroup(jPanel1Layout.createSequentialGroup()
+        			.addGap(31)
+        			.addGroup(jPanel1Layout.createParallelGroup(Alignment.BASELINE)
+        				.addComponent(jLabel1)
+        				.addComponent(btnPatientReport))
+        			.addPreferredGap(ComponentPlacement.RELATED)
+        			.addComponent(jPanel2, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
+        			.addPreferredGap(ComponentPlacement.RELATED)
+        			.addComponent(lblBillingHistory)
+        			.addPreferredGap(ComponentPlacement.RELATED)
+        			.addGroup(jPanel1Layout.createParallelGroup(Alignment.LEADING)
+        				.addComponent(textPane, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+        				.addComponent(lblSelectedPatient))
+        			.addGap(53)
+        			.addComponent(jScrollPane2, GroupLayout.PREFERRED_SIZE, 252, GroupLayout.PREFERRED_SIZE)
+        			.addContainerGap(99, Short.MAX_VALUE))
         );
+        jPanel1.setLayout(jPanel1Layout);
 
         jPanel3.setBackground(new java.awt.Color(0, 102, 255));
 
@@ -184,19 +318,23 @@ public class PatientReport extends javax.swing.JFrame {
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        	layout.createParallelGroup(Alignment.LEADING)
+        		.addComponent(jPanel3, GroupLayout.DEFAULT_SIZE, 1050, Short.MAX_VALUE)
+        		.addGroup(layout.createSequentialGroup()
+        			.addGap(6)
+        			.addComponent(jPanel1, GroupLayout.PREFERRED_SIZE, 1038, GroupLayout.PREFERRED_SIZE)
+        			.addGap(6))
         );
         layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        	layout.createParallelGroup(Alignment.LEADING)
+        		.addGroup(layout.createSequentialGroup()
+        			.addComponent(jPanel3, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+        			.addPreferredGap(ComponentPlacement.RELATED)
+        			.addComponent(jPanel1, GroupLayout.DEFAULT_SIZE, 604, Short.MAX_VALUE)
+        			.addContainerGap())
         );
+        getContentPane().setLayout(layout);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -210,6 +348,7 @@ public class PatientReport extends javax.swing.JFrame {
 
     private void btnClearAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearAllActionPerformed
         txtPatientInitial.setText("");
+        showAllPatients();
     }//GEN-LAST:event_btnClearAllActionPerformed
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
@@ -322,5 +461,7 @@ public class PatientReport extends javax.swing.JFrame {
     private javax.swing.JLabel lblPatientInitial;
     private javax.swing.JTable tblBillingHistory;
     private javax.swing.JTextField txtPatientInitial;
-    // End of variables declaration//GEN-END:variables
+    private javax.swing.JList<String> lstPatients;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.DefaultListModel<String> patientListModel;
 }

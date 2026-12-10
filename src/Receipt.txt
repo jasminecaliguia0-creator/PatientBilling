@@ -1,0 +1,56 @@
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: carl
+Diagnosis: fever
+Admit Date: 12/08/2026
+Discharge Date: 12/09/2026
+
+PhilHealth Deduction: 0
+Discount: Php0.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 1
+
+Room Rate (1 days): Php100.00
+Doctor Fee (1 day): Php100.00
+Pharmacy Fee: Php100.00
+
+Total: Php300.00
+
+PHILHEALTH DEDUCTION:
+Php0.00
+
+NET AMOUNT DUE:
+Php300.00
+=================================
+
+PATIENT BILLING RECEIPT
+=================================
+Patient Name: jilianfl
+Diagnosis: flu
+Admit Date: 12/08/2026
+Discharge Date: 12/10/2026
+
+PhilHealth Deduction: 0
+Discount: Php0.00
+
+ 
+BILL BREAKDOWN
+
+Days Stayed: 2
+
+Room Rate (2 days): Php200.00
+Doctor Fee (2 days): Php200.00
+Pharmacy Fee: Php100.00
+
+Total: Php500.00
+
+PHILHEALTH DEDUCTION:
+Php0.00
+
+NET AMOUNT DUE:
+Php500.00
+=================================
+
