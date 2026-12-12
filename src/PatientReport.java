@@ -20,9 +20,7 @@ public class PatientReport extends javax.swing.JFrame { //INHERITANCE, NAGMANA S
         initComponents();
         setSize(1050, 650);
         setLocationRelativeTo(null);
-        setResizable(false);
-    tblBillingHistory.setSelectionBackground(java.awt.Color.BLUE);
-    tblBillingHistory.setSelectionForeground(java.awt.Color.WHITE);       
+        setResizable(false);       
         tblBillingHistory.setFillsViewportHeight(true);//
         tblBillingHistory.addMouseListener(new java.awt.event.MouseAdapter() {
         	public void mouseClicked(java.awt.event.MouseEvent evt) {// OOP CONCEPT: POLYMORPHISM (OVERRIDING) - yung mouseClicked galing kay MouseAdapter, pero in-overide natin para pag ni-click, tayo yung magdi-display ng patient, hindi yung default
@@ -448,7 +446,7 @@ public class PatientReport extends javax.swing.JFrame { //INHERITANCE, NAGMANA S
         java.awt.EventQueue.invokeLater(() -> new PatientReport().setVisible(true));
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
+    // Variables declaration - do not modify                     
     private javax.swing.JButton btnClearAll;
     private javax.swing.JButton btnPatientReport;
     private javax.swing.JButton btnSearch;
