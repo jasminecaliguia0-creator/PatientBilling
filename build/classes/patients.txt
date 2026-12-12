@@ -1,0 +1,21 @@
+Patient Name: matt
+Diagnosis: fever
+Admit Date: 12/08/2026
+Room Rate: 100
+Doctor Fee: 100
+Pharmacy Fee: 200
+-----------------------------------
+Patient Name: carl
+Diagnosis: fever
+Admit Date: 12/08/2026
+Room Rate: 100
+Doctor Fee: 100
+Pharmacy Fee: 100
+-----------------------------------
+Patient Name: jilianfl
+Diagnosis: flu
+Admit Date: 12/08/2026
+Room Rate: 100
+Doctor Fee: 100
+Pharmacy Fee: 100
+-----------------------------------
