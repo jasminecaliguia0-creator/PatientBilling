@@ -1,4 +1,4 @@
-
+ 
 import java.awt.Color;
 import java.io.FileWriter;
 import java.io.BufferedReader;
@@ -6,10 +6,12 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import javax.swing.JOptionPane;
+import javax.swing.Timer;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
@@ -21,12 +23,13 @@ public class Billing extends javax.swing.JFrame {
 
     public Billing() {
         initComponents();
-        addValidationListeners();
-        loadPatientsFromFile();
+        startClock();
+        addValidationListeners();//dds validation listeners totext fields
+        loadPatientsFromFile();//calls method that ga read it patient infor sa file
         txtDiscount.setEditable(false);
         
         //JFrameMethods
-        setSize(1050, 650);//width&height
+        setSize(1100, 680);//width&height
         setLocationRelativeTo(null);//para mag appear yung window sa center it screen.
         setResizable(false);//naka false so that display cannot be resized.
         
@@ -50,8 +53,7 @@ public class Billing extends javax.swing.JFrame {
         colorField(txtPhilHealthDeduction, philhealth.isEmpty() || REGEX.validPercent(philhealth));
     }
 
-    //PART where it gives user visual feedback  
-                            //placeholder to whatever textbox is sent sa method
+    //PART where it gives user visual feedback                        
     private void colorField(javax.swing.JTextField field, boolean valid) {
         if (valid) {
             field.setForeground(Color.BLACK);
@@ -93,8 +95,8 @@ public class Billing extends javax.swing.JFrame {
     }
 
 
-    private void loadPatientsFromFile() {
-    patients.clear();//remove du mga patient currently sa hashmap
+    private void loadPatientsFromFile() {//used only in billing class
+    patients.clear();//remove du mga patient currently sa hashmap before loding the file, bcs it usually cause to add patient again
 
     try (BufferedReader br = new BufferedReader(new FileReader("patients.txt"))) {
        
@@ -131,10 +133,61 @@ public class Billing extends javax.swing.JFrame {
                 name = "";//resets name
             }
         }
-    } catch (IOException e) {
-        JOptionPane.showMessageDialog(this, "Error loading patients.");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Error loading patients.");
+        }
     }
-}
+
+    private void validateAmountKeyTyped(
+            java.awt.event.KeyEvent evt,
+            javax.swing.JTextField field) {
+
+        char c = evt.getKeyChar();
+        String text = field.getText();
+
+        if (Character.isISOControl(c)) {
+            return;
+        }
+
+        if (!Character.isDigit(c) && c != '.') {
+            evt.consume();
+            return;
+        }
+
+        int start = field.getSelectionStart();
+        int end = field.getSelectionEnd();
+
+        String updated = text.substring(0, start)
+                + c + text.substring(end);
+
+        if (!updated.matches("[0-9]*(\\.[0-9]{0,2})?")) {
+            evt.consume();
+        }
+    }
+
+    private void clearFields() {
+        txtPatientName.setText("");
+        txtDiagnosis.setText("");
+        txtRoomRate.setText("");
+        txtDoctorFee.setText("");
+        txtPharmacyFee.setText("");
+        txtPhilHealthDeduction.setText("");
+    }
+
+    private void startClock() {
+
+        DateTimeFormatter formatter= DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm:ss a");
+
+        Timer timer = new Timer(1000, e -> {
+
+            LocalDateTime now = LocalDateTime.now();
+            lblDateTime.setText(now.format(formatter));
+
+        });
+
+        timer.setInitialDelay(0);
+        timer.start();
+    }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -174,6 +227,8 @@ public class Billing extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         btnPatientReport = new javax.swing.JButton();
         jPanel5 = new javax.swing.JPanel();
+        jLabel10 = new javax.swing.JLabel();
+        lblDateTime = new javax.swing.JLabel();
 
         jTextField6.setBackground(new java.awt.Color(255, 255, 255));
         jTextField6.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
@@ -206,14 +261,22 @@ public class Billing extends javax.swing.JFrame {
         txtPatientName.addActionListener(this::txtPatientNameActionPerformed);
 
         txtDoctorFee.setBackground(new java.awt.Color(255, 255, 255));
+        txtDoctorFee.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtDoctorFee.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtDoctorFee.addActionListener(this::txtDoctorFeeActionPerformed);
 
         txtRoomRate.setBackground(new java.awt.Color(255, 255, 255));
+        txtRoomRate.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtRoomRate.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtRoomRate.addActionListener(this::txtRoomRateActionPerformed);
+        txtRoomRate.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtRoomRateKeyTyped(evt);
+            }
+        });
 
         txtDiagnosis.setBackground(new java.awt.Color(255, 255, 255));
+        txtDiagnosis.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtDiagnosis.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtDiagnosis.addActionListener(this::txtDiagnosisActionPerformed);
 
@@ -235,6 +298,7 @@ public class Billing extends javax.swing.JFrame {
         btnSavePatient.addActionListener(this::btnSavePatientActionPerformed);
 
         txtPharmacyFee.setBackground(new java.awt.Color(255, 255, 255));
+        txtPharmacyFee.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtPharmacyFee.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtPharmacyFee.addActionListener(this::txtPharmacyFeeActionPerformed);
 
@@ -274,34 +338,32 @@ public class Billing extends javax.swing.JFrame {
                             .addComponent(jLabel2))
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(36, 36, 36)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtDoctorFee, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel6))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel6)
-                                    .addComponent(txtDoctorFee, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(19, 19, 19)
-                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtPharmacyFee, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel7)))
+                                    .addComponent(jLabel7)
+                                    .addComponent(txtPharmacyFee, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(213, 213, 213)
+                                .addGap(223, 223, 223)
                                 .addComponent(jLabel3)
-                                .addGap(0, 0, Short.MAX_VALUE))))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(txtPatientName, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(txtDiagnosis, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(32, 32, 32)
+                        .addGap(50, 50, 50)
+                        .addComponent(txtDiagnosis, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(dcAdmitDate, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(dcAdmitDate, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel4))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addComponent(btnSavePatient, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnClearAll, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(21, 21, 21))))
+                        .addGap(26, 26, 26)
+                        .addComponent(btnClearAll, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel4))
+                .addGap(21, 21, 21))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -318,7 +380,9 @@ public class Billing extends javax.swing.JFrame {
                             .addComponent(txtPatientName, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtDiagnosis, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnClearAll, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnClearAll, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnSavePatient, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(24, 24, 24))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(dcAdmitDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -333,8 +397,7 @@ public class Billing extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtRoomRate, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtDoctorFee, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtPharmacyFee, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSavePatient, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtPharmacyFee, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(28, Short.MAX_VALUE))
         );
 
@@ -413,6 +476,7 @@ public class Billing extends javax.swing.JFrame {
                             .addComponent(txtSearchPatient, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(95, 95, 95)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnComputeBill, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(jLabel17, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -420,9 +484,8 @@ public class Billing extends javax.swing.JFrame {
                                 .addGap(30, 30, 30)
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel16)
-                                    .addComponent(txtDiscount, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(btnComputeBill, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(txtDiscount, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 115, Short.MAX_VALUE)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 355, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -436,16 +499,20 @@ public class Billing extends javax.swing.JFrame {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                         .addGap(20, 20, 20)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel9)
-                            .addComponent(jLabel17)
-                            .addComponent(jLabel16))
+                        .addComponent(jLabel9)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(txtSearchPatient, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel16)
+                                    .addComponent(jLabel17)))
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGap(36, 36, 36)
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(txtPhilHealthDeduction, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtDiscount, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtPhilHealthDeduction, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtSearchPatient, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtDiscount, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(36, 36, 36)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addComponent(jLabel11)
@@ -462,7 +529,7 @@ public class Billing extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel1.setText("PATIENT BILLING");
+        jLabel1.setText("PATIENT INFORMATION");
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(102, 102, 102));
@@ -480,7 +547,7 @@ public class Billing extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(20, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel8)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -490,7 +557,7 @@ public class Billing extends javax.swing.JFrame {
                             .addComponent(btnPatientReport, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE))
                         .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(9, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -511,17 +578,35 @@ public class Billing extends javax.swing.JFrame {
                 .addContainerGap(57, Short.MAX_VALUE))
         );
 
-        jPanel5.setBackground(new java.awt.Color(0, 102, 255));
+        jPanel5.setBackground(new java.awt.Color(0, 51, 204));
+
+        jLabel10.setBackground(new java.awt.Color(204, 204, 204));
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel10.setText("                                                                                                PATIENT BILL MONITORING SYSTEM ");
+        jLabel10.setBorder(javax.swing.BorderFactory.createEtchedBorder(java.awt.Color.white, null));
+
+        lblDateTime.setBackground(new java.awt.Color(255, 255, 255));
+        lblDateTime.setForeground(new java.awt.Color(255, 255, 255));
+        lblDateTime.setText(" ");
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1050, Short.MAX_VALUE)
+            .addComponent(jLabel10, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(442, 442, 442)
+                .addComponent(lblDateTime, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 38, Short.MAX_VALUE)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblDateTime, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -594,12 +679,13 @@ public class Billing extends javax.swing.JFrame {
             admitStr = sdf.format(dcAdmitDate.getDate());
         } 
         
+        //used hashmap method
         if (patients.containsKey(name)) {
                 JOptionPane.showMessageDialog(this, "This patient already exists.");
                 return;
             }
         //takes new patient user just entered and add hashmap
-           String details = txtDiagnosis.getText() + "," + admitStr + "," + txtRoomRate.getText() + "," + txtDoctorFee.getText() + "," + txtPharmacyFee.getText();
+            String details = txtDiagnosis.getText() + "," + admitStr + "," + txtRoomRate.getText() + "," + txtDoctorFee.getText() + "," + txtPharmacyFee.getText();
             patients.put(name, details);
      
             FileWriter writer = new FileWriter("patients.txt", true);//without true the old data would be overwritten
@@ -613,15 +699,14 @@ public class Billing extends javax.swing.JFrame {
             writer.write("-----------------------------------\n");
 
             writer.close();
-            loadPatientsFromFile();
-           
-            
-        JOptionPane.showMessageDialog(this, "Patient record saved successfully!");
+            loadPatientsFromFile();//reload the updated records into the HashMap.
 
-    } catch (IOException e) {
-        JOptionPane.showMessageDialog(this, "Error saving file");
-    
-}
+            JOptionPane.showMessageDialog(this, "Patient record saved successfully.");
+            clearFields();
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Error saving file");
+
+        }
     }//GEN-LAST:event_btnSavePatientActionPerformed
 
     private void txtPatientNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPatientNameActionPerformed
@@ -742,6 +827,7 @@ public class Billing extends javax.swing.JFrame {
         }
 
         SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
+        //basically says if date exist it formt it and store, if not return N/A
         String admit = (dcAdmitDate.getDate() != null) ? sdf.format(dcAdmitDate.getDate()) : "N/A";
         String discharge = (dcDischargeDate.getDate() != null) ? sdf.format(dcDischargeDate.getDate()) : "N/A";
 
@@ -763,7 +849,7 @@ public class Billing extends javax.swing.JFrame {
             
             writer.write(txtTotal.getText() + "\n");
             writer.write("=================================\n\n");
-            JOptionPane.showMessageDialog(this, "Receipt saved successfully!");
+            JOptionPane.showMessageDialog(this, "Receipt saved successfully.");
             
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "Error saving receipt.");
@@ -785,7 +871,7 @@ public class Billing extends javax.swing.JFrame {
             if (name.toLowerCase().contains(search)) {
                 
                 String[] data = patients.get(name).split(",");//get patient record from hashmap and store it in string array of data   
-               //get the value from array and display in fields
+               //get the value from array and display it in txtfields
                 txtPatientName.setText(name);
                 txtDiagnosis.setText(data.length > 0 ? data[0] : "");
                 txtRoomRate.setText(data.length > 2 ? data[2] : "");
@@ -810,9 +896,11 @@ public class Billing extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPhilHealthDeductionActionPerformed
 //EVENT HANDLER that calls updatePhilhealthDeducion evrytime key is realese while typing
     private void txtPhilHealthDeductionKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPhilHealthDeductionKeyReleased
-        updatePhilHealthDeduction();
+      //^Is the trigger
+      updatePhilHealthDeduction();
     }
 
+    //is the worker
     private void updatePhilHealthDeduction() {
         String percentText = txtPhilHealthDeduction.getText().trim();
 
@@ -825,7 +913,7 @@ public class Billing extends javax.swing.JFrame {
             double pharmacyFee = txtPharmacyFee.getText().trim().isEmpty() ? 0 : Double.parseDouble(txtPharmacyFee.getText().trim());
             
             //deafult to make sure atleast a day is charge
-            long daysStayed = 1;
+             long daysStayed = 1;
             if (dcAdmitDate.getDate() != null && dcDischargeDate.getDate() != null) {
                 
                 //format the date from jdatechhooser into string
@@ -859,6 +947,32 @@ public class Billing extends javax.swing.JFrame {
             
     }//GEN-LAST:event_btnPatientReportActionPerformed
 
+    private void txtRoomRateKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtRoomRateKeyTyped
+        char c = evt.getKeyChar();
+        String text = txtRoomRate.getText();
+
+        if (!Character.isDigit(c) && c != '.' && !Character.isISOControl(c)) {
+            evt.consume();
+            return;
+        }
+
+        if (c == '.' && text.contains(".")) {
+            evt.consume();
+            return;
+        }
+
+        if (Character.isDigit(c) && text.contains(".")) {
+            int decimalPosition = text.indexOf('.');
+            int selectionStart = txtRoomRate.getSelectionStart();
+            int selectionEnd = txtRoomRate.getSelectionEnd();
+
+            if (selectionStart == selectionEnd
+                    && selectionStart > decimalPosition
+                    && text.substring(decimalPosition + 1).length() >= 2) {
+                evt.consume();
+            }
+        }
+    }//GEN-LAST:event_txtRoomRateKeyTyped
 
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
@@ -891,6 +1005,7 @@ public class Billing extends javax.swing.JFrame {
     private com.toedter.calendar.JDateChooser dcAdmitDate;
     private com.toedter.calendar.JDateChooser dcDischargeDate;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
@@ -909,6 +1024,7 @@ public class Billing extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTextField6;
+    private javax.swing.JLabel lblDateTime;
     private javax.swing.JTextField txtDiagnosis;
     private javax.swing.JTextField txtDiscount;
     private javax.swing.JTextField txtDoctorFee;

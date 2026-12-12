@@ -446,7 +446,7 @@ public class PatientReport extends javax.swing.JFrame { //INHERITANCE, NAGMANA S
         java.awt.EventQueue.invokeLater(() -> new PatientReport().setVisible(true));
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
+    // Variables declaration - do not modify                     
     private javax.swing.JButton btnClearAll;
     private javax.swing.JButton btnPatientReport;
     private javax.swing.JButton btnSearch;
