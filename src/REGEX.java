@@ -8,7 +8,7 @@ public class REGEX {
 
     public static boolean validNumber(String input) {
         //accepts whole numbers or decimals that only containns digits on both sides of the dot.
-        return input.matches("^[0-9]+\\.[0-9]{2}$");// Updated - accepts 2 digit after decimal point
+        return input.matches("^[0-9]+\\.[0+9]{2}$");// Updated - accepts 2 digit after decimal point
 
     }
 

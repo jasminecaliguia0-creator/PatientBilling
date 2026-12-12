@@ -173,7 +173,10 @@ public class Billing extends javax.swing.JFrame {
         txtPharmacyFee.setText("");
         txtPhilHealthDeduction.setText("");
         dcAdmitDate.setDate(null);
+<<<<<<< HEAD
         
+=======
+>>>>>>> 66edfc948b38ca50ed7efba76c88aa5c6c8cd03a
     }
 
     private void startClock() {
