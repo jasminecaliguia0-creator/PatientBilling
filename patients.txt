@@ -80,3 +80,17 @@ Room Rate: 1500
 Doctor Fee: 1500
 Pharmacy Fee: 2500
 -----------------------------------
+Patient Name: ives
+Diagnosis: Fever
+Admit Date: 12/07/2026
+Room Rate: 500.00
+Doctor Fee: 5000.00
+Pharmacy Fee: 200.00
+-----------------------------------
+Patient Name: hayden
+Diagnosis: Fever
+Admit Date: 12/07/2026
+Room Rate: 500.00
+Doctor Fee: 5000.00
+Pharmacy Fee: 200.00
+-----------------------------------
