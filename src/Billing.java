@@ -172,6 +172,8 @@ public class Billing extends javax.swing.JFrame {
         txtDoctorFee.setText("");
         txtPharmacyFee.setText("");
         txtPhilHealthDeduction.setText("");
+        dcAdmitDate.setDate(null);
+        
     }
 
     private void startClock() {
@@ -257,16 +259,17 @@ public class Billing extends javax.swing.JFrame {
         jLabel2.setText("Patient Name");
 
         txtPatientName.setBackground(new java.awt.Color(255, 255, 255));
+        txtPatientName.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtPatientName.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtPatientName.addActionListener(this::txtPatientNameActionPerformed);
 
         txtDoctorFee.setBackground(new java.awt.Color(255, 255, 255));
-        txtDoctorFee.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        txtDoctorFee.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtDoctorFee.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtDoctorFee.addActionListener(this::txtDoctorFeeActionPerformed);
 
         txtRoomRate.setBackground(new java.awt.Color(255, 255, 255));
-        txtRoomRate.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        txtRoomRate.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtRoomRate.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtRoomRate.addActionListener(this::txtRoomRateActionPerformed);
         txtRoomRate.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -276,7 +279,7 @@ public class Billing extends javax.swing.JFrame {
         });
 
         txtDiagnosis.setBackground(new java.awt.Color(255, 255, 255));
-        txtDiagnosis.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        txtDiagnosis.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtDiagnosis.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtDiagnosis.addActionListener(this::txtDiagnosisActionPerformed);
 
@@ -298,7 +301,7 @@ public class Billing extends javax.swing.JFrame {
         btnSavePatient.addActionListener(this::btnSavePatientActionPerformed);
 
         txtPharmacyFee.setBackground(new java.awt.Color(255, 255, 255));
-        txtPharmacyFee.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        txtPharmacyFee.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtPharmacyFee.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtPharmacyFee.addActionListener(this::txtPharmacyFeeActionPerformed);
 
@@ -415,6 +418,7 @@ public class Billing extends javax.swing.JFrame {
         jLabel9.setText("SEARCH ADMITTED PATIENT");
 
         txtPhilHealthDeduction.setBackground(new java.awt.Color(255, 255, 255));
+        txtPhilHealthDeduction.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtPhilHealthDeduction.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtPhilHealthDeduction.addActionListener(this::txtPhilHealthDeductionActionPerformed);
         txtPhilHealthDeduction.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -447,6 +451,7 @@ public class Billing extends javax.swing.JFrame {
         dcDischargeDate.setBackground(new java.awt.Color(255, 255, 255));
 
         txtSearchPatient.setBackground(new java.awt.Color(255, 255, 255));
+        txtSearchPatient.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtSearchPatient.setBorder(javax.swing.BorderFactory.createEtchedBorder(null, java.awt.Color.gray));
         txtSearchPatient.addActionListener(this::txtSearchPatientActionPerformed);
         txtSearchPatient.addKeyListener(new java.awt.event.KeyAdapter() {
